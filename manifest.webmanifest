@@ -1,0 +1,1 @@
+{"name":"Lista Mea","short_name":"Lista Mea","description":"Liste de cumpărături personale, disponibile offline.","start_url":"./","scope":"./","display":"standalone","background_color":"#f6f4ef","theme_color":"#263b32","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
