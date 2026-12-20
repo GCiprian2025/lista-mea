@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#263b32"><meta name="description" content="Liste de cumpărături simple, organizate și disponibile offline.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css"><title>Lista Mea</title>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="brand-icon">✓</div><div><div class="eyebrow">ORGANIZARE PERSONALĂ</div><h1>Lista Mea<span>.</span></h1></div></div><div class="top-actions"><span id="offline" class="status">● Offline ready</span><button id="install" class="icon-btn" hidden aria-label="Instalează aplicația">＋</button></div></header>
+<main>
+<section class="welcome card"><div><p class="eyebrow light">SIMPLU. CLAR. LA ÎNDEMÂNĂ.</p><h2>Toate cumpărăturile,<br>într-un singur loc.</h2><p class="sub">Liste personale pentru orice plan.</p></div><div class="welcome-mark">LM</div></section>
+<section class="section-head"><div><p class="eyebrow">SPAȚIUL TĂU</p><h2>Listele mele</h2></div><button id="newList" class="primary">＋ Listă nouă</button></section>
+<div id="lists" class="list-tabs"></div>
+<section class="card list-card"><div class="list-title-row"><div><p class="eyebrow">LISTA SELECTATĂ</p><h2 id="activeTitle">Cumpărături săptămânale</h2></div><button id="listMenu" class="icon-btn" aria-label="Opțiuni listă">•••</button></div>
+<div class="stats"><div><span>Produse</span><strong id="count">0</strong></div><div><span>Cumpărate</span><strong id="done">0</strong></div><div><span>Progres</span><strong id="percent">0%</strong></div></div><div class="progress"><div id="progressBar"></div></div>
+<div class="toolbar"><div class="filters" id="filters"><button class="filter active" data-filter="all">Toate</button><button class="filter" data-filter="todo">De luat</button><button class="filter" data-filter="done">Cumpărate</button></div><button id="addProduct" class="secondary">＋ Produs</button></div>
+<div id="items" class="items"></div><div id="empty" class="empty" hidden><div class="empty-icon">＋</div><strong>Lista este goală</strong><span>Adaugă primul produs.</span></div>
+<div class="bottom-actions"><button id="duplicate" class="secondary">▣ Duplică lista</button><button id="copy" class="secondary">Copie text</button></div></section>
+<section class="section-head"><div><p class="eyebrow">CHELTUIELI</p><h2>Bonuri fiscale</h2></div><span class="tag">OCR</span></section>
+<section class="card receipt-card"><div class="receipt-icon">▤</div><div class="receipt-copy"><strong>Scanează un bon fiscal</strong><p>Încarcă o fotografie pentru extragerea produselor și a prețurilor.</p></div><label class="primary upload">Încarcă bon<input id="receipt" type="file" accept="image/*" capture="environment"></label><p id="ocrStatus" class="hint">OCR necesită conexiune la internet. Lista și produsele funcționează offline.</p><div id="ocrResult" class="ocr-result" hidden></div></section>
+<section class="card budget-card"><div><p class="eyebrow">CONTROL FINANCIAR</p><h2>Bugetul listei</h2><p class="sub dark">Prețurile nu se introduc manual. Se pot importa ulterior din bonuri.</p></div><div class="budget-row"><label for="budget">Buget orientativ (lei)</label><input id="budget" type="number" min="0" step="1" placeholder="Opțional"></div><div class="budget-note">Bugetul este opțional; totalul cheltuielilor va fi calculat din bonurile scanate.</div></section>
+<footer>Lista Mea · Date păstrate pe acest dispozitiv</footer></main>
+<dialog id="productDialog"><form method="dialog" id="productForm"><div class="dialog-head"><div><p class="eyebrow">LISTA TA</p><h2 id="productDialogTitle">Adaugă produs</h2></div><button class="icon-btn close" value="cancel">×</button></div><label>Nume produs<input id="productName" required maxlength="80" placeholder="Ex. Cartofi"></label><div class="two"><label>Cantitate<input id="productQty" type="number" min="0.001" step="any" value="1" required></label><label>Unitate<select id="productUnit"></select></label></div><label id="customUnitWrap" hidden>Unitate personalizată<input id="customUnit" maxlength="24" placeholder="Ex. bax, rolă"></label><label>Categorie<select id="productCategory"></select></label><div class="dialog-actions"><button type="button" class="secondary" id="cancelProduct">Anulează</button><button class="primary" id="saveProduct" value="default">Salvează</button></div></form></dialog>
+<dialog id="listDialog"><form method="dialog"><div class="dialog-head"><div><p class="eyebrow">ORGANIZARE</p><h2>Listă nouă</h2></div><button class="icon-btn close" value="cancel">×</button></div><label>Denumire<input id="newListName" maxlength="60" required placeholder="Ex. Weekend la munte"></label><div class="dialog-actions"><button class="secondary" value="cancel">Anulează</button><button class="primary" id="saveList" value="default">Creează lista</button></div></form></dialog>
+<dialog id="menuDialog"><div class="dialog-head"><div><p class="eyebrow">OPȚIUNI</p><h2 id="menuTitle">Lista</h2></div><button class="icon-btn close" id="closeMenu">×</button></div><div class="menu-actions"><button id="renameList" class="secondary">Redenumește lista</button><button id="resetChecks" class="secondary">Resetează bifele</button><button id="deleteList" class="danger">Șterge lista</button></div></dialog>
+<script src="app.js"></script></body></html>
